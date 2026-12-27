@@ -1,6 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Day Board</title>
+<title>Day Board: School Planner</title>
+<meta name="description" content="Day Board shows your classes, homework, tests and grades from Google Classroom and Google Calendar on one screen, for iPhone and Mac.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -279,7 +280,7 @@ header.top { display: flex; align-items: center; justify-content: space-between;
 .timepill { margin-left: auto; font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 8px; background: #2c2e33; transition: background-color .3s, color .3s; font-variant-numeric: tabular-nums; }
 .timepill.changed { background: #0a84ff; color: #fff; }
 
-/* Pre-order sign-up */
+/* Get the app */
 .signup { position: relative; z-index: 1; display: grid; gap: 18px; padding-block: 80px 40px; justify-items: start; }
 .signup h2 { font-size: clamp(40px, 6vw, 84px); line-height: .95; }
 .signup > p { color: var(--muted); font-size: 18px; }
@@ -364,7 +365,7 @@ footer { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify
     <a href="#widgets" data-to="step4">Widgets</a>
     <a href="#yours" data-to="step5">Make it yours</a>
     <a href="#five" data-to="flood">Five colors</a>
-    <a href="#preorder" data-to="signup" class="pre">Pre-order</a>
+    <a href="#signup" data-to="signup" class="pre">Get the app</a>
   </nav>
 
   <div class="story">
@@ -374,7 +375,7 @@ footer { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify
         <h1>Your whole <span class="it">school day,</span> on <em>one screen.</em></h1>
         <p>Day Board pulls your class schedule, Google Classroom, tests and calendar into one calm view, so you know what's next without opening five apps.</p>
         <svg class="drawline" viewBox="0 0 620 60" aria-hidden="true"><path d="M20 30 C 140 30, 170 8, 260 22 S 420 52, 520 30 S 590 24, 606 30"/><circle cx="20" cy="30" r="13"/></svg>
-        <div class="facts"><span><b>5</b> tabs</span><span>checks school every <b>30 min</b></span><span><b>read-only</b></span></div>
+        <div class="facts"><span><b>5</b> tabs</span><span>loads <b>by itself</b></span><span><b>read-only</b></span></div>
         <div class="scrollcue" aria-hidden="true">Scroll to run the day ↓</div>
         </div>
       </section>
@@ -593,26 +594,22 @@ footer { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify
     <div class="kicker">How it works</div>
     <h2>Built to read, never to change.</h2>
     <div class="trio">
-      <div><h3>A small school script</h3><p>It runs in your own school Google account and reads Classroom and your class schedule every 30 minutes from 8 AM to 9 PM. Only the app with your secret key can see the results.</p></div>
+      <div><h3>Sign in with Google</h3><p>Use your school Google account and Day Board loads your classes, homework and grades from Google Classroom, your schedule from Google Calendar, and how each class is graded from the class outline your teacher posted in Google Docs. That's all it uses them for.</p></div>
       <div><h3>Your calendar and reminders</h3><p>Events you already see as classes or tests are hidden, so only the extras, like family plans, show up.</p></div>
-      <div><h3>Read-only, on your devices</h3><p>Day Board can't change, send or delete anything, and your sign-ins stay in your device's Keychain.</p></div>
+      <div><h3>Read-only, on your devices</h3><p>Day Board can't change, send or delete anything. There's no Day Board server, and your sign-ins stay in your device's Keychain. <a href="privacy.html" style="color:inherit">Privacy policy</a></p></div>
     </div>
   </section>
 
   <section class="signup" id="signup" aria-labelledby="signupTitle">
-    <div class="kicker">Pre-order · Coming soon</div>
-    <h2 id="signupTitle">Be first <span class="it">on the list.</span></h2>
-    <p>Day Board isn't on the App Store yet. Reserve your spot and you'll get one email the day it launches, plus the occasional update while it's being built. It's free to sign up.</p>
-    <form class="signup-form" id="signupForm" novalidate>
-      <label class="sr" for="signupEmail">Email</label>
-      <input id="signupEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required>
-      <button class="signup-btn" id="signupGo" type="submit">Reserve my spot</button>
-    </form>
-    <p class="signup-note" id="signupNote" aria-live="polite">Your email is only used for Day Board updates.</p>
+    <div class="kicker">On the App Store</div>
+    <h2 id="signupTitle">Get <span class="it">Day Board.</span></h2>
+    <p>Free, with no ads and no Day Board account. Not sure yet? Try it with sample data first.</p>
+    <a class="signup-btn" href="https://apps.apple.com/us/app/day-board-school-planner/id6850402033">Download on the App Store</a>
+    <p class="signup-note">Some schools have to allow new apps before students can sign in. If yours does, ask your school's tech team to allow Day Board.</p>
   </section>
 
   <footer>
-    <span>Day Board is an independent student project, built in SwiftUI. Not on the App Store yet. <a href="support.html" style="color:inherit">Support</a> · <a href="privacy.html" style="color:inherit">Privacy</a></span>
+    <span>Day Board is an independent student project, built in SwiftUI. <a href="support.html" style="color:inherit">Support</a> · <a href="privacy.html" style="color:inherit">Privacy</a></span>
     <span class="colors" aria-hidden="true"><span class="b-history"></span><span class="b-math"></span><span class="b-science"></span><span class="b-english"></span><span class="b-french"></span></span>
   </footer>
 </div>
@@ -792,7 +789,7 @@ footer { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify
     // Steps open partway in so the phone has already switched; Today starts at the very top.
     let y = key === "step0" ? 0 : key.startsWith("step") ? top + (narrow ? -70 : el.offsetHeight * 0.18) : key === "flood" ? top + innerHeight * 0.4 : top - 80;
     y = Math.max(0, Math.round(y));
-    // A long jump (like Pre-order from the top) would race through every scroll animation on
+    // A long jump (like Get the app from the top) would race through every scroll animation on
     // the way, so it fades out, jumps straight there and fades back in. Short jumps still glide.
     if (quiet || Math.abs(y - scrollY) < innerHeight * 1.5) {
       if (window.dayboardScrollTo) window.dayboardScrollTo(y); else window.scrollTo({ top: y, behavior: quiet ? "auto" : "smooth" });
@@ -993,39 +990,6 @@ footer { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify
   drawTopo();
   // A slow drift even when you're not scrolling.
   if (!quiet) setInterval(() => { topoT += 0.01; drawTopo(); }, 60);
-
-  // Pre-order sign-up, all inside the page. On the site's own address the email goes straight to
-  // the "Day Board pre-order" Google Form in the background. The claude.ai viewer blocks pages
-  // from sending anything out, so there the form says sign-ups aren't open on this link yet.
-  const SIGNUP_POST = "https://docs.google.com/forms/d/e/1FAIpQLSc9mxCGmPmVQ4a3R24xyxq8c_cwNoSegsDfu4uXexuAy-j_Fw/formResponse";
-  const SIGNUP_FIELD = "entry.1503011741";
-  const emailIn = document.getElementById("signupEmail"), go = document.getElementById("signupGo"),
-        note = document.getElementById("signupNote"), form = document.getElementById("signupForm");
-  const validEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
-  const say = (text, kind) => { note.textContent = text; note.className = "signup-note" + (kind ? " " + kind : ""); };
-  emailIn.addEventListener("input", () => { emailIn.removeAttribute("aria-invalid"); say("Your email is only used for Day Board updates."); });
-  form.addEventListener("submit", async e => {
-    e.preventDefault();
-    const v = emailIn.value.trim();
-    if (!validEmail(v)) {
-      emailIn.setAttribute("aria-invalid", "true");
-      say("That email doesn't look right. Check it and try again.", "err");
-      emailIn.focus();
-      return;
-    }
-    go.disabled = true;
-    go.textContent = "Saving…";
-    try {
-      await fetch(SIGNUP_POST, { method: "POST", mode: "no-cors", body: new URLSearchParams({ [SIGNUP_FIELD]: v }) });
-      say("You're on the list. Watch your inbox for launch day.", "ok");
-      emailIn.value = "";
-      go.textContent = "You're in ✓";
-    } catch (err) {
-      say("Sign-ups aren't open on this link yet. They'll open on Day Board's own website soon.", "err");
-      go.textContent = "Reserve my spot";
-      go.disabled = false;
-    }
-  });
 
   if (quiet) return; // Everything below is motion.
 
