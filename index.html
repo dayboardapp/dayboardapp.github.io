@@ -1,6 +1,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Day Board</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="description" content="Day Board shows your classes, homework, tests and grades from Google Classroom and Google Calendar on one screen, and works out your real grade from each class's rubric. For iPhone and Mac.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -51,10 +54,16 @@ p { margin: 0; max-width: 56ch; }
   to { transform: translate3d(110vw, var(--dy, -6vh), 0); }
 }
 
-/* The now line pinned to the top: fills as you scroll */
-.progress { position: fixed; left: 0; right: 0; top: 0; z-index: 20; height: calc(4px + env(safe-area-inset-top, 0px)); pointer-events: none; }
-.progress .fill { position: absolute; left: 0; bottom: 0; height: 3px; width: calc(var(--p, 0) * 100%); background: var(--accent); }
-.progress .dot { position: absolute; bottom: -4px; left: calc(var(--p, 0) * 100% - 6px); width: 11px; height: 11px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--bg); }
+/* The now line pinned to the top: fills as you scroll. Moved with transforms only, so it never makes
+   the page re-measure itself. The dark fade keeps text from running into it. */
+.progress { position: fixed; left: 0; right: 0; top: 0; z-index: 20; height: calc(26px + env(safe-area-inset-top, 0px)); pointer-events: none; overflow: hidden;
+  opacity: 0; transition: opacity .3s; background: linear-gradient(var(--bg) 35%, transparent); }
+.progress.on { opacity: 1; }
+.progress .fill { position: absolute; left: 0; top: calc(env(safe-area-inset-top, 0px) + 4px); width: 100%; height: 3px; background: var(--accent);
+  transform: scaleX(0); transform-origin: 0 50%; will-change: transform; }
+.progress .dot { position: absolute; left: 0; top: env(safe-area-inset-top, 0px); width: 11px; height: 11px; border-radius: 50%; background: var(--accent); will-change: transform; }
+/* As tall as the screen with the browser's bars hidden, so the line doesn't jump when they slide away. */
+.fullscreen { position: absolute; top: 0; width: 0; height: 100vh; height: 100lvh; visibility: hidden; pointer-events: none; }
 
 .page { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
@@ -370,6 +379,7 @@ footer { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify
 <div class="glow" aria-hidden="true"></div>
 <div class="bigclock" id="bigclock" aria-hidden="true">8:00<small>AM</small></div>
 <div class="progress" aria-hidden="true"><div class="fill"></div><div class="dot"></div></div>
+<div class="fullscreen" aria-hidden="true"></div>
 
 <div class="page">
   <header class="top">
@@ -735,9 +745,29 @@ footer { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify
   function scrub() { steps.forEach(st => { const i = Number(st.dataset.screen); scrubbers.forEach(fn => fn(i, amount(st))); }); }
 
   // The now line at the top fills as you scroll.
+  const bar = document.querySelector(".progress"), fill = bar.querySelector(".fill"), dot = bar.querySelector(".dot");
+  const tallest = document.querySelector(".fullscreen");
+  let target = 0, drawn = 0, moving = false, before = 0;
+  function paint() {
+    const w = root.clientWidth;
+    fill.style.transform = "scaleX(" + drawn.toFixed(5) + ")";
+    // The dot stays whole at both ends.
+    dot.style.transform = "translate3d(" + Math.min(w - 11, Math.max(0, drawn * w - 5.5)).toFixed(1) + "px,0,0)";
+    bar.classList.toggle("on", drawn > 0.002);
+  }
+  // Glides to where you are instead of hopping there.
+  function glide(now) {
+    // By the clock, not by the frame, so it keeps up on a slow device too.
+    drawn += (target - drawn) * (1 - Math.exp(-Math.min(200, now - before) / 45));
+    before = now;
+    if (Math.abs(target - drawn) < 0.0003) { drawn = target; moving = false; } else requestAnimationFrame(glide);
+    paint();
+  }
   function progress() {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    root.style.setProperty("--p", max > 0 ? Math.min(1, Math.max(0, scrollY / max)).toFixed(4) : "0");
+    const max = root.scrollHeight - Math.max(innerHeight, tallest.offsetHeight);
+    target = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    if (quiet || document.hidden) { drawn = target; paint(); }
+    else if (!moving && target !== drawn) { moving = true; before = performance.now() - 16; requestAnimationFrame(glide); }
     pick();
     scrub();
   }
