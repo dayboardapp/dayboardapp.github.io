@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Day Board</title>
-<meta name="description" content="Day Board shows your classes, homework, tests and grades from Google Classroom and Google Calendar on one screen, for iPhone and Mac.">
+<meta name="description" content="Day Board shows your classes, homework, tests and grades from Google Classroom and Google Calendar on one screen, and works out your real grade from each class's rubric. For iPhone and Mac.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -292,6 +292,22 @@ header.top { display: flex; align-items: center; justify-content: space-between;
 .signup-btn { flex: none; border: 0; cursor: pointer; font-family: var(--display); font-weight: 700; font-size: 17px; color: #fff; background: var(--accent); text-decoration: none;
   padding: 14px 24px; border-radius: 99px; box-shadow: 0 0 40px -6px var(--neon); }
 .hero-get { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; font-size: 15px; color: var(--muted); }
+/* Grades */
+.gtop { display: flex; align-items: center; gap: 14px; padding: 14px 12px; }
+.gletter { font-size: 40px; line-height: 1; min-width: 58px; color: #30d158; transition: color .3s; }
+.gtop > span { display: grid; gap: 2px; }
+.gpct { font-size: 24px; font-variant-numeric: tabular-nums; }
+.gtop.real .gletter { color: #0a84ff; }
+.grow2 { display: grid; gap: 6px; padding: 10px 12px; font-size: 14px; }
+.grow2 + .grow2 { border-top: .5px solid #2f3136; }
+.grow2 > div { display: flex; justify-content: space-between; }
+.grow2 .gw { font-weight: 700; font-variant-numeric: tabular-nums; }
+.grow2 i { display: block; height: 5px; border-radius: 3px; background: rgba(255,255,255,.12); overflow: hidden; }
+.grow2 u { display: block; height: 100%; width: calc(var(--w) * var(--g, 0)); border-radius: 3px; background: #0a84ff; }
+.grow2 small { color: var(--pmuted); font-size: 11.5px; }
+.guse { padding: 12px; text-align: center; font-weight: 600; font-size: 14px; color: #0a84ff; transition: background-color .3s, color .3s; }
+.guse.done { background: #0a84ff; color: #fff; }
+.gsrc { padding: 0 12px; }
 .signup-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .signup-btn[aria-disabled="true"] { opacity: .55; }
 .signup-note { color: var(--muted); font-size: 14px; }
@@ -314,6 +330,8 @@ header.top { display: flex; align-items: center; justify-content: space-between;
 @media (min-width: 861px) {
   .hero-pin { top: calc(env(safe-area-inset-top, 0px) + 84px) !important; }
 }
+
+@media (max-width: 480px) { .jump .wide-only { display: none; } .jump a { font-size: 13.5px; padding: 8px 11px; } .jump { gap: 2px; } }
 
 /* Smooth scrolling (Lenis) */
 html.lenis, html.lenis body { height: auto; }
@@ -359,13 +377,10 @@ footer { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify
   </header>
 
   <nav class="jump" id="jump" aria-label="Jump to a part of the page">
-    <a href="#today" data-to="step0">Today</a>
-    <a href="#colors" data-to="step1">Colors</a>
-    <a href="#classroom" data-to="step2">Classroom</a>
-    <a href="#new" data-to="step3">What's new</a>
+    <a href="#today" data-to="step0" class="wide-only">Today</a>
+    <a href="#grades" data-to="step6">Grades</a>
+    <a href="#classroom" data-to="step2">Homework</a>
     <a href="#widgets" data-to="step4">Widgets</a>
-    <a href="#yours" data-to="step5">Make it yours</a>
-    <a href="#five" data-to="flood">Five colors</a>
     <a href="#signup" data-to="signup" class="pre">Get the app</a>
   </nav>
 
@@ -374,12 +389,21 @@ footer { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify
       <section class="step" data-screen="0">
         <div class="hero-pin">
         <h1>Your whole <span class="it">school day,</span> on <em>one screen.</em></h1>
-        <p>Day Board pulls your class schedule, Google Classroom, tests and calendar into one calm view, so you know what's next without opening five apps.</p>
+        <p>Day Board puts your classes, homework, tests and real grades in one calm view, so you know what's next without opening five apps.</p>
         <div class="hero-get"><a class="signup-btn" href="https://apps.apple.com/us/app/day-board-school-planner/id6850402033">Download on the App Store</a><span>Free, no ads</span></div>
         <svg class="drawline" viewBox="0 0 620 60" aria-hidden="true"><path d="M20 30 C 140 30, 170 8, 260 22 S 420 52, 520 30 S 590 24, 606 30"/><circle cx="20" cy="30" r="13"/></svg>
         <div class="facts"><span><b>5</b> tabs</span><span>loads <b>by itself</b></span><span><b>read-only</b></span></div>
         <div class="scrollcue" aria-hidden="true">Scroll to run the day ↓</div>
         </div>
+      </section>
+
+      <section class="step" data-screen="6">
+        <div class="step-pin">
+        <div class="kicker">Grades</div>
+        <h2>Know your <span class="it">real</span> grade.</h2>
+        <p>Every teacher counts things differently. Day Board finds your class's rubric in Google Classroom, like Tests 60% and Homework 15%, and works out your grade from it for you. No rubric posted? Type it in or import your syllabus.</p>
+        <div class="facts"><span>finds <b>your rubric</b></span><span>does <b>the math</b></span><span><b>you check it</b> first</span></div>
+              </div>
       </section>
 
       <section class="step" data-screen="1">
@@ -460,6 +484,28 @@ footer { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify
             <div class="row"><span class="time"><b>1:05</b><small>1:55</small></span><span class="bar b-french"></span>French<span class="nowtag">Now</span></div>
           </div>
           <div class="tabbar"><span class="on">Today</span><span>School</span><span>Grades</span><span>Inbox</span><span>Calendar</span></div>
+        </div>
+
+        <!-- 6: Grades, the rubric gets found and the grade changes as you scroll -->
+        <div class="screen" data-s="6">
+          <div class="ptitle">Geometry</div>
+          <div class="pcard gtop">
+            <b class="gletter" id="gLetter">A-</b>
+            <span><b class="gpct" id="gPct">91.8%</b><span class="sub" id="gHow">Just adding up points</span></span>
+          </div>
+          <div class="plabel"><span id="gLabel">Found a rubric</span></div>
+          <div class="pcard" id="gRows">
+            <div class="grow2"><div><span>Tests</span><span class="gw">60%</span></div><i><u style="--w:84%"></u></i><small>84% so far</small></div>
+            <div class="grow2"><div><span>Quizzes</span><span class="gw">25%</span></div><i><u style="--w:90%"></u></i><small>90% so far</small></div>
+            <div class="grow2"><div><span>Homework</span><span class="gw">15%</span></div><i><u style="--w:100%"></u></i><small>100% so far</small></div>
+          </div>
+          <div class="pcard guse" id="gUse">Use this rubric</div>
+          <div class="sub gsrc">From "Geometry Class Outline" in Classroom</div>
+          <div class="plabel"><span>Graded work</span></div>
+          <div class="pcard">
+            <div class="row"><span class="grow"><span class="clip">Unit 1 test</span><span class="sub">Tests</span></span><span class="end">84/100</span></div>
+            <div class="row"><span class="grow"><span class="clip">Angles quiz</span><span class="sub">Quizzes</span></span><span class="end">18/20</span></div>
+          </div>
         </div>
 
         <!-- 1: Week view with colors -->
@@ -768,7 +814,7 @@ footer { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify
     });
     // Notifications drop in as you scroll past their moment.
     alerts.forEach(([at, title, text]) => {
-      if (lastF0 < at && f >= at) {
+      if (lastF0 < at && f >= at && live(0)) {
         bTitle.textContent = title; bText.textContent = text;
         banner.classList.add("show");
         clearTimeout(bannerTimer);
@@ -809,12 +855,15 @@ footer { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify
   let lastOn = null;
   function markTab() {
     const mid = innerHeight * 0.45;
-    let on = tabs[0];
-    tabs.forEach(a => { const el = targetOf(a.dataset.to); if (el && el.getBoundingClientRect().top <= mid) on = a; });
+    // Not every part has a button, so nothing is lit while you're in one that doesn't.
+    let at = steps[0];
+    [...steps, document.getElementById("flood"), document.getElementById("signup")].forEach(el => { if (el.getBoundingClientRect().top <= mid) at = el; });
+    const on = tabs.find(a => targetOf(a.dataset.to) === at) || null;
     if (on === lastOn) return;
     lastOn = on;
     tabs.forEach(a => a.classList.toggle("on", a === on && !a.classList.contains("pre")));
     // On a phone the row scrolls sideways; keep the current tab in view.
+    if (!on) return;
     const row = document.getElementById("jump");
     row.scrollTo({ left: on.offsetLeft - row.clientWidth / 2 + on.offsetWidth / 2, behavior: quiet ? "auto" : "smooth" });
   }
@@ -842,6 +891,24 @@ footer { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify
   // Colors: the week's rows slide in one after another.
   const weekRows = [...document.querySelectorAll('.screen[data-s="1"] .row')];
   scrubbers.push((i, f) => { if (i === 1) rise(weekRows, f * 1.6, 0.18); });
+
+  // Grades: the rubric fills in, gets used, and the grade settles on the real number.
+  // By points 202/220 is 91.8%. By the rubric: 84 x .60 + 90 x .25 + 100 x .15 = 87.9%.
+  const gRows = document.getElementById("gRows"), gTop = document.querySelector(".gtop"), gUse = document.getElementById("gUse");
+  const gLetter = document.getElementById("gLetter"), gPct = document.getElementById("gPct"), gHow = document.getElementById("gHow"), gLabel = document.getElementById("gLabel");
+  scrubbers.push((i, f) => {
+    if (i !== 6) return;
+    const part = (a, b) => Math.min(1, Math.max(0, (f - a) / (b - a)));
+    gRows.style.setProperty("--g", quiet ? 1 : part(0.1, 0.34).toFixed(3));
+    const at = narrow ? 0.52 : 0.42, used = f > at, move = quiet ? (used ? 1 : 0) : part(at, at + 0.13), pct = 91.8 - 3.9 * move;
+    gPct.textContent = pct.toFixed(1) + "%";
+    gLetter.textContent = Math.round(pct) >= 90 ? "A-" : "B+";
+    gTop.classList.toggle("real", Math.round(pct) < 90);
+    gHow.textContent = used ? "Your real grade, by the rubric" : "Just adding up points";
+    gUse.textContent = used ? "✓ Using this rubric" : "Use this rubric";
+    gUse.classList.toggle("done", used);
+    gLabel.textContent = used ? "How it's graded" : "Found a rubric";
+  });
 
   // Classroom: the missing assignment gets checked off halfway down.
   const missRow = document.getElementById("missRow"), missCheck = document.getElementById("missCheck"),
